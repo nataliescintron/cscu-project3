@@ -1,0 +1,32 @@
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "5000:5000"
+    environment:
+      DOTNET_API_URL: http://dotnet-api:8080
+      GO_API_URL: http://go-api:9090
+    depends_on:
+      - dotnet-api
+      - go-api
+    networks:
+      - cscu-net
+
+  dotnet-api:
+    build: ./dotnet-api
+    ports:
+      - "8080:8080"
+    networks:
+      - cscu-net
+
+  go-api:
+    build: ./go-api
+    ports:
+      - "9090:9090"
+    networks:
+      - cscu-net
+
+networks:
+  cscu-net:
+    name: cscu-net
+    driver: bridge
